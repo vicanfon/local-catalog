@@ -1,0 +1,50 @@
+services:
+  backend:
+    build: ./backend
+    # image: ds2/tester-backend:$APP_VERSION
+    container_name: validator-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - CONSUMER_CONTROL_PLANE=http://host.docker.internal/consumer/cp
+      - CONSUMER_FEDERATED_CATALOG=http://host.docker.internal/consumer/cs
+      - CONSUMER_FEDERATED_CATALOG2=http://host.docker.internal/consumer/fc
+      - PROVIDER_DSP_URL=http://provider-qna-controlplane:8082
+      - PROVIDER_PUBLIC_API=http://host.docker.internal/provider-qna/public
+      - PROVIDER_ID=did:web:provider-identityhub%3A7083:provider
+      - API_KEY=c3VwZXItdXNlcg==.c3VwZXItc2VjcmV0LWtleQo=
+      - CATALOG_API_KEY=password
+      - PROVIDER_API_KEY=password
+      - DEFAULT_CONSUMER_DID=did:web:consumer-identityhub%3A7083:consumer
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=http://localhost:8080,http://host.docker.internal:8080,http://192.168.50.231:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "provider-qna-controlplane:host-gateway"
+    volumes:
+      - ./backend:/app
+    networks:
+      - validator-network
+
+  frontend:
+    build: ./frontend
+    # image: ds2/tester-frontend:$APP_VERSION
+    container_name: validator-frontend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - VUE_APP_API_BASE_URL=http://localhost:8000
+      - VUE_APP_CONSUMER_FEDERATED_CATALOG=http://localhost/consumer/cs/
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src
+    networks:
+      - validator-network
+
+networks:
+  validator-network:
+    driver: bridge

@@ -1,0 +1,24 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
+    "@primeuix/themes": "^1.2.5",
+    "axios": "^1.6.0",
+    "dash-button-web": "^0.0.18",
+    "json-data-viewer": "^1.0.0",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.3.9",
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^5.0.0",
+    "eslint": "^9.32.0",
+    "vue-devtools": "^5.1.4"
+  }
+}
